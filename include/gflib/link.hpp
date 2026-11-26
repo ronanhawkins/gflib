@@ -28,7 +28,7 @@ inline constexpr uint8_t kLinkSync1 = 0x5A;
 
 // Bump on any payload layout change: a field added, removed, resized or
 // reinterpreted. Renaming a field is free.
-inline constexpr uint8_t kLinkVersion = 2;
+inline constexpr uint8_t kLinkVersion = 3;
 
 inline constexpr size_t kLinkHeaderBytes = 6;
 inline constexpr size_t kLinkCrcBytes    = 2;
@@ -79,6 +79,11 @@ struct PoseReport {
     float vxInchesPerSec = 0.0f;
     float vyInchesPerSec = 0.0f;
     float omegaDegPerSec = 0.0f;
+
+    // Fore/aft tilt from level, front up positive: tipping backwards, so drive backwards
+    float tiltDegrees = 0.0f;
+    // Differentiated on the pod, since RVC has no gyro output; leads the angle
+    float tiltRateDegPerSec = 0.0f;
 };
 
 // V5 -> ESP32, every 10 ms. Tells the ESP32 what the Brain is doing so it can
